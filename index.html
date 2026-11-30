@@ -2869,7 +2869,7 @@
         const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
         applyTheme(savedTheme === 'light' ? 'light' : 'dark');
       } catch (err) {
-        applyTheme('dark');
+        applyTheme('light');
       }
 
       if (themeToggleBtn) {
