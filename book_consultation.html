@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule a Consultation</title>
+  <style>
+    /* =========================================
+       COLOR PALETTE & DESIGN
+    ========================================= */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #070C18;
+      --bg-secondary: #0B1224;
+      --surface-card: #10192E;
+      --surface-elevated: #17233F;
+      --surface-glass: rgba(7, 12, 24, 0.84);
+      --border-subtle: #1E293B;
+      --border-strong: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent-primary: #3399FF;
+      --accent-hover: #0080FF;
+      --accent-soft: rgba(51, 153, 255, 0.12);
+      --accent-border: rgba(51, 153, 255, 0.35);
+      --accent-secondary: #8C5EFF;
+      --accent-gradient: linear-gradient(135deg, #3399FF 0%, #8C5EFF 100%);
+      --danger: #F87171;
+      --warning: #FBBF24;
+      --success: #34D399;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 48px rgba(0, 0, 0, 0.55);
+      --grid-line: rgba(148, 163, 184, 0.04);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8FAFC;
+      --surface-card: #FFFFFF;
+      --surface-elevated: #F1F5F9;
+      --surface-glass: rgba(255, 255, 255, 0.88);
+      --border-subtle: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --text-primary: #1E293B;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent-primary: #0080FF;
+      --accent-hover: #0066CC;
+      --accent-soft: rgba(0, 128, 255, 0.09);
+      --accent-border: rgba(0, 128, 255, 0.32);
+      --accent-secondary: #7038FF;
+      --accent-gradient: linear-gradient(135deg, #0080FF 0%, #7038FF 100%);
+      --danger: #DC2626;
+      --warning: #D97706;
+      --success: #059669;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
+      --shadow-md: 0 12px 28px rgba(30, 41, 59, 0.08);
+      --shadow-lg: 0 24px 48px rgba(30, 41, 59, 0.12);
+      --grid-line: rgba(30, 41, 59, 0.035);
+    }
+
+    /* =========================================
+       RESET & BASE STYLES
+    ========================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: 'Roboto', sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    /* =========================================
+       HEADER / NAVBAR
+    ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.32rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--surface-card);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-primary);
+      background-color: var(--surface-elevated);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    [data-theme="dark"] .icon-moon {
+      display: none;
+    }
+
+    [data-theme="dark"] .icon-sun {
+      display: block;
+    }
+
+    [data-theme="light"] .icon-sun {
+      display: none;
+    }
+
+    [data-theme="light"] .icon-moon {
+      display: block;
+    }
+
+    /* =========================================
+       MAIN LAYOUT GRID
+    ========================================= */
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    main.container {
+      padding-top: 2.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .page-header {
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+
+    .page-header p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 600px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    /* =========================================
+       CARDS & STEP SECTIONS
+    ========================================= */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+      min-width: 0;
+    }
+
+    /* Fix: Ensure Step 2 (Timezone card) stays above Step 3 & Step 4 */
+    #stepTimezone {
+      z-index: 30;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      min-width: 0;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      place-items: center;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .hidden-step {
+      display: none;
+    }
+
+    .visible-step {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* =========================================
+       STEP 1: CALENDAR
+    ========================================= */
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .calendar-month {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .cal-nav {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .cal-nav-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .cal-nav-btn:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .cal-nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .calendar-weekdays,
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.35rem;
+      text-align: center;
+    }
+
+    .calendar-weekdays {
+      margin-bottom: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .day-cell {
+      aspect-ratio: 1 / 1;
+      max-height: 44px;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+
+    .day-cell:hover:not(:disabled):not(.empty) {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-primary);
+    }
+
+    .day-cell.today {
+      border-color: var(--border-strong);
+    }
+
+    .day-cell.today::after {
+      content: "";
+      position: absolute;
+      bottom: 5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+    }
+
+    .day-cell.selected {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(51, 153, 255, 0.35);
+    }
+
+    .day-cell.selected::after {
+      background: #ffffff;
+    }
+
+    .day-cell:disabled {
+      color: var(--text-muted);
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .day-cell.empty {
+      cursor: default;
+    }
+
+    /* =========================================
+       STEP 2: SEARCHABLE TIMEZONE DROPDOWN
+    ========================================= */
+    .tz-wrapper {
+      position: relative;
+      z-index: 40;
+    }
+
+    .tz-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease;
+    }
+
+    .tz-trigger:hover,
+    .tz-trigger.open {
+      border-color: var(--accent-primary);
+    }
+
+    .tz-trigger-text {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .tz-trigger-text > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tz-placeholder {
+      color: var(--text-muted);
+    }
+
+    .tz-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      display: none;
+      overflow: hidden;
+    }
+
+    .tz-dropdown.active {
+      display: block;
+    }
+
+    .tz-search-box {
+      padding: 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+    }
+
+    .tz-search-input {
+      width: 100%;
+      padding: 0.6rem 0.85rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .tz-search-input:focus {
+      border-color: var(--accent-primary);
+    }
+
+    .tz-list {
+      max-height: 240px;
+      overflow-y: auto;
+      list-style: none;
+      padding: 0.35rem;
+    }
+
+    .tz-item {
+      padding: 0.65rem 0.85rem;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+    }
+
+    .tz-item:hover {
+      background: var(--surface-elevated);
+    }
+
+    .tz-item.selected {
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      font-weight: 600;
+    }
+
+    .tz-offset {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-secondary);
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+
+    .tz-empty {
+      padding: 1rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* =========================================
+       STEP 3: TIME SLOT PILL BUTTONS
+    ========================================= */
+    .time-pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .time-pill {
+      padding: 0.58rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .time-pill:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .time-pill.selected {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(51, 153, 255, 0.35);
+    }
+
+    /* =========================================
+       STEP 4: CONSULTATION FORM
+    ========================================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .required-star {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .error-msg {
+      font-size: 0.78rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    .form-group.has-error .form-control {
+      border-color: var(--danger);
+    }
+
+    .form-group.has-error .error-msg {
+      display: block;
+    }
+
+    .submit-btn {
+      margin-top: 1.25rem;
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-primary);
+      color: #ffffff;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 20px rgba(51, 153, 255, 0.3);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       RIGHT SIDE PANEL: SCHEDULE DETAILS
+    ========================================= */
+    .summary-card {
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .summary-header h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .duration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .summary-intro {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+    }
+
+    .detail-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .detail-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .detail-content {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .detail-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .detail-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 1px;
+      word-break: break-word;
+    }
+
+    .detail-value.pending {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .platform-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 2px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* =========================================
+       CONFIRMATION MODAL
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .modal-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 480px;
+      width: 100%;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      margin: auto;
+    }
+
+    .success-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--success);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1rem;
+    }
+
+    .modal-card h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .modal-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .meet-box {
+      background: var(--bg-secondary);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .meet-box-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .meet-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .meet-url {
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .modal-meta {
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      background: var(--surface-elevated);
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .close-modal-btn {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 11px;
+      border: none;
+      background: var(--accent-gradient);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       CORPORATE FOOTER
+    ========================================= */
+    .footer {
+      background-color: var(--bg-primary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 4rem 0 2.25rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 310px;
+      margin-top: 1rem;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-col ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .footer-col a {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent-primary);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       12B. FLOATING BACK TO TOP BUTTON
+       ========================================================================== */
+    .back-to-top {
+      position: fixed;
+      right: 1.75rem;
+      bottom: 1.75rem;
+      z-index: 950;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--surface-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.22s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background-color: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #FFFFFF;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 128, 255, 0.32);
+    }
+
+    .back-to-top:active {
+      transform: translateY(-1px) scale(0.96);
+    }
+
+    .back-to-top:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 3px;
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS
+    ========================================= */
+    @media (max-width: 900px) {
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+        top: auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 1rem;
+      }
+
+      .navbar {
+        padding: 0.85rem 0;
+      }
+
+      .brand {
+        font-size: 1.18rem;
+      }
+
+      main.container {
+        padding-top: 1.75rem;
+        padding-bottom: 3.5rem;
+      }
+
+      .page-header {
+        margin-bottom: 1.5rem;
+      }
+
+      .card {
+        padding: 1.15rem;
+        border-radius: 15px;
+      }
+
+      .calendar-weekdays,
+      .calendar-days {
+        gap: 0.2rem;
+      }
+
+      .calendar-weekdays {
+        font-size: 0.7rem;
+      }
+
+      .day-cell {
+        font-size: 0.84rem;
+        border-radius: 8px;
+      }
+
+      .tz-trigger {
+        padding: 0.72rem 0.85rem;
+        font-size: 0.86rem;
+      }
+
+      .tz-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+
+      .time-pills-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+
+      .time-pill {
+        width: 100%;
+        text-align: center;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.84rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .submit-btn {
+        font-size: 0.9rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .modal-card {
+        padding: 1.35rem 1.1rem;
+      }
+
+      .meet-link-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .copy-btn {
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem;
+      }
+
+      .footer {
+        padding: 3rem 0 1.75rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding-bottom: 2rem;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .back-to-top {
+        right: 1rem;
+        bottom: 1rem;
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .time-pills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- TOP NAVIGATION BAR -->
+ <header class="navbar">
+    <div class="container navbar-inner">
+      <!-- Minimalist Geometric SVG Logo -->
+      <a href="./index.html" class="brand" aria-label="Cirqlsync Home">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="32" height="32" fill="none">
+            <defs>
+              <linearGradient id="cq-left-grad" x1="160" y1="90" x2="220" y2="410" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0080FF" />
+                <stop offset="50%" stop-color="#3B5BFF" />
+                <stop offset="100%" stop-color="#7038FF" />
+              </linearGradient>
+
+              <linearGradient id="cq-right-grad" x1="310" y1="120" x2="380" y2="410" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#334666" />
+                <stop offset="100%" stop-color="#1E293B" />
+              </linearGradient>
+            </defs>
+
+            <path d="M 303.6 105.6 A 160 160 0 1 0 303.6 382.4 L 279.6 340.8 A 112 112 0 1 1 279.6 147.2 Z" fill="url(#cq-left-grad)" />
+            <path d="M 335.4 123.9 A 160 160 0 0 1 350.6 334.4 L 420 404 L 368 404 L 256 292 L 302 292 L 316.7 306.7 A 112 112 0 0 0 301.5 157.8 Z" fill="url(#cq-right-grad)" />
+          </svg>
+        </span>
+        <span>Cirqlsync</span>
+      </a>
+
+      <!-- Actions: Theme Toggler -->
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle Dark or Light Mode" title="Switch Theme">
+          <!-- Sun Icon (shown in Dark Mode) -->
+          <svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon Icon (shown in Light Mode) -->
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Schedule a Consultation</h1>
+      <p>Pick a date, select your country time zone, and lock in a 1-hour Google Meet session tailored to your goals.</p>
+    </div>
+
+    <div class="booking-grid">
+      <!-- LEFT COLUMN: MULTI-STEP SELECTION -->
+      <div class="left-column">
+
+        <!-- STEP 1: CALENDAR -->
+        <section class="card">
+          <div class="step-header">
+            <span class="step-badge">1</span>
+            <h2 class="step-title">Select a Date</h2>
+          </div>
+
+          <div class="calendar-header">
+            <span class="calendar-month" id="calendarMonthLabel">Month Year</span>
+            <div class="cal-nav">
+              <button type="button" class="cal-nav-btn" id="prevMonthBtn" aria-label="Previous Month">&#8249;</button>
+              <button type="button" class="cal-nav-btn" id="nextMonthBtn" aria-label="Next Month">&#8250;</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+          </div>
+
+          <div class="calendar-days" id="calendarDays"></div>
+        </section>
+
+        <!-- STEP 2: SEARCHABLE TIMEZONE SELECT -->
+        <section class="card hidden-step" id="stepTimezone">
+          <div class="step-header">
+            <span class="step-badge">2</span>
+            <h2 class="step-title">Select Country / Time Zone</h2>
+          </div>
+
+          <div class="tz-wrapper" id="tzWrapper">
+            <button type="button" class="tz-trigger" id="tzTrigger">
+              <span class="tz-trigger-text" id="tzSelectedLabel">
+                <span class="tz-placeholder">Search and choose your country time zone...</span>
+              </span>
+              <span>&#9662;</span>
+            </button>
+
+            <div class="tz-dropdown" id="tzDropdown">
+              <div class="tz-search-box">
+                <input type="text" class="tz-search-input" id="tzSearchInput" placeholder="Type country name or UTC (e.g. Bangladesh, USA, UK)..." />
+              </div>
+              <ul class="tz-list" id="tzList"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3: TIME SLOT PILL BUTTONS -->
+        <section class="card hidden-step" id="stepTime">
+          <div class="step-header">
+            <span class="step-badge">3</span>
+            <h2 class="step-title">Select Preferred Time</h2>
+          </div>
+
+          <div class="time-pills-grid" id="timePillsContainer"></div>
+        </section>
+
+        <!-- STEP 4: CONSULTATION FORM -->
+        <section class="card hidden-step" id="stepForm">
+          <div class="step-header">
+            <span class="step-badge">4</span>
+            <h2 class="step-title">Your Information</h2>
+          </div>
+
+          <form id="consultationForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group" id="nameGroup">
+                <label class="form-label" for="fullName">Full Name <span class="required-star">*</span></label>
+                <input type="text" id="fullName" class="form-control" placeholder="e.g. Tanvir Ahmed" required />
+                <span class="error-msg">Please enter your full name.</span>
+              </div>
+
+              <div class="form-group" id="emailGroup">
+                <label class="form-label" for="emailAddress">Email Address <span class="required-star">*</span></label>
+                <input type="email" id="emailAddress" class="form-control" placeholder="you@example.com" required />
+                <span class="error-msg">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="phoneNumber">Phone Number (Optional)</label>
+                <input type="tel" id="phoneNumber" class="form-control" placeholder="+880 1XXX-XXXXXX" />
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="notes">Consultation Description / Agenda (Optional)</label>
+                <textarea id="notes" class="form-control" placeholder="Briefly share what you would like to discuss during our session..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <span>Confirm &amp; Generate Google Meet Link</span>
+              <span>&#8594;</span>
+            </button>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE SCHEDULE SUMMARY PANEL -->
+      <aside class="card summary-card">
+        <div class="summary-header">
+          <h2>Schedule Details</h2>
+          <span class="duration-badge">&#9201; 1 Hr Fixed</span>
+        </div>
+
+        <p class="summary-intro">
+          1-on-1 live consultation session. Once confirmed, a unique <strong>Google Meet</strong> link and calendar invite will be automatically sent to your email.
+        </p>
+
+        <div class="detail-list">
+          <!-- Date & Day -->
+          <div class="detail-row">
+            <div class="detail-icon">&#128197;</div>
+            <div class="detail-content">
+              <span class="detail-label">Date &amp; Day</span>
+              <span class="detail-value pending" id="summaryDate">Select a date from calendar</span>
+            </div>
+          </div>
+
+          <!-- Time Zone -->
+          <div class="detail-row">
+            <div class="detail-icon">&#127760;</div>
+            <div class="detail-content">
+              <span class="detail-label">Time Zone</span>
+              <span class="detail-value pending" id="summaryTimezone">Select your time zone</span>
+            </div>
+          </div>
+
+          <!-- Time Slot -->
+          <div class="detail-row">
+            <div class="detail-icon">&#128337;</div>
+            <div class="detail-content">
+              <span class="detail-label">Time Slot (1 Hour)</span>
+              <span class="detail-value pending" id="summaryTime">Select a time slot</span>
+            </div>
+          </div>
+
+          <!-- Platform -->
+          <div class="detail-row">
+            <div class="detail-icon">&#128249;</div>
+            <div class="detail-content">
+              <span class="detail-label">Meeting Platform</span>
+              <span class="detail-value platform-pill">&#9679; Google Meet</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirmationModal">
+    <div class="modal-card">
+      <div class="success-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h3>Consultation Scheduled!</h3>
+      <p id="modalEmailNotice">Your Google Meet link has been generated and sent to your email.</p>
+
+      <div class="meet-box">
+        <div class="meet-box-label">Google Meet Video Link</div>
+        <div class="meet-link-row">
+          <span class="meet-url" id="generatedMeetUrl">https://meet.google.com/xxx-xxxx-xxx</span>
+          <button type="button" class="copy-btn" id="copyMeetBtn">Copy</button>
+        </div>
+      </div>
+
+      <div class="modal-meta" id="modalMetaDetails"></div>
+
+      <button type="button" class="close-modal-btn" id="closeModalBtn">Done</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CORPORATE FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="./index.html" class="brand" id="footerTopBrand">
+            <span class="brand-mark">
+             <!-- <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="28" height="28" rx="7" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M20.5 11.5C19.3 10.2 17.6 9.5 15.8 9.5C12.2 9.5 9.3 12.4 9.3 16C9.3 19.6 12.2 22.5 15.8 22.5C17.6 22.5 19.3 21.8 20.5 20.5" stroke="#14B8A6" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="21.5" cy="16" r="2.5" fill="#14B8A6"/>
+              </svg> -->
+
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="28" height="28" fill="none">
+            <defs>
+              <linearGradient id="cq-left-grad" x1="160" y1="90" x2="220" y2="410" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0080FF" />
+                <stop offset="50%" stop-color="#3B5BFF" />
+                <stop offset="100%" stop-color="#7038FF" />
+              </linearGradient>
+
+              <linearGradient id="cq-right-grad" x1="310" y1="120" x2="380" y2="410" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#334666" />
+                <stop offset="100%" stop-color="#1E293B" />
+              </linearGradient>
+            </defs>
+
+            <path d="M 303.6 105.6 A 160 160 0 1 0 303.6 382.4 L 279.6 340.8 A 112 112 0 1 1 279.6 147.2 Z" fill="url(#cq-left-grad)" />
+            <path d="M 335.4 123.9 A 160 160 0 0 1 350.6 334.4 L 420 404 L 368 404 L 256 292 L 302 292 L 316.7 306.7 A 112 112 0 0 0 301.5 157.8 Z" fill="url(#cq-right-grad)" />
+          </svg>
+            </span>
+            <span>Cirqlsync</span>
+          </a>
+          <p class="footer-tagline">
+            Bespoke software engineering, modular ERP platforms, and business workflow automation built for growing enterprises.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="./index.html">Core Capabilities</a></li>
+            <li><a href="./index.html">Why Cirqlsync</a></li>
+            <li><a href="./index.html">Engineering Process</a></li>
+            <li><a href="./index.html">Leadership Team</a></li>
+            <li><a href="./index.html">Client Impact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ERP Modules</h4>
+          <ul>
+            <li><a href="./index.html">Inventory &amp; Supply Chain</a></li>
+            <li><a href="./index.html">HR &amp; Automated Payroll</a></li>
+            <li><a href="./index.html">Sales, POS &amp; Billing</a></li>
+            <li><a href="./index.html">Garments &amp; Healthcare ERP</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Get Started</h4>
+          <ul>
+            <li><a href="./index.html">Schedule a Free Demo</a></li>
+            <li><a href="./index.html">Request Custom Quote</a></li>
+            <li><a href="mailto:hello@cirqlsync.com">hello@cirqlsync.com</a></li>
+            <li><span style="font-size: 0.86rem; color: var(--text-muted);">Dhaka, Bangladesh</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="currentYear"></span> Cirqlsync Technologies. All rights reserved.</span>
+        <span>Engineered for Operational Precision.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    /* =========================================
+       DATA: COUNTRY TIMEZONES & HOURLY SLOTS
+    ========================================= */
+    const COUNTRY_TIMEZONES = [
+      { country: "Bangladesh", zone: "Asia/Dhaka", offset: "UTC+06:00" },
+      { country: "India", zone: "Asia/Kolkata", offset: "UTC+05:30" },
+      { country: "Pakistan", zone: "Asia/Karachi", offset: "UTC+05:00" },
+      { country: "Nepal", zone: "Asia/Kathmandu", offset: "UTC+05:45" },
+      { country: "Sri Lanka", zone: "Asia/Colombo", offset: "UTC+05:30" },
+      { country: "United Arab Emirates", zone: "Asia/Dubai", offset: "UTC+04:00" },
+      { country: "Saudi Arabia", zone: "Asia/Riyadh", offset: "UTC+03:00" },
+      { country: "Qatar", zone: "Asia/Qatar", offset: "UTC+03:00" },
+      { country: "Kuwait", zone: "Asia/Kuwait", offset: "UTC+03:00" },
+      { country: "Oman", zone: "Asia/Muscat", offset: "UTC+04:00" },
+      { country: "Turkey", zone: "Europe/Istanbul", offset: "UTC+03:00" },
+      { country: "United Kingdom", zone: "Europe/London", offset: "UTC+00:00" },
+      { country: "Ireland", zone: "Europe/Dublin", offset: "UTC+00:00" },
+      { country: "Germany", zone: "Europe/Berlin", offset: "UTC+01:00" },
+      { country: "France", zone: "Europe/Paris", offset: "UTC+01:00" },
+      { country: "Italy", zone: "Europe/Rome", offset: "UTC+01:00" },
+      { country: "Spain", zone: "Europe/Madrid", offset: "UTC+01:00" },
+      { country: "Netherlands", zone: "Europe/Amsterdam", offset: "UTC+01:00" },
+      { country: "Switzerland", zone: "Europe/Zurich", offset: "UTC+01:00" },
+      { country: "Sweden", zone: "Europe/Stockholm", offset: "UTC+01:00" },
+      { country: "Norway", zone: "Europe/Oslo", offset: "UTC+01:00" },
+      { country: "Poland", zone: "Europe/Warsaw", offset: "UTC+01:00" },
+      { country: "Russia (Moscow)", zone: "Europe/Moscow", offset: "UTC+03:00" },
+      { country: "United States (Eastern)", zone: "America/New_York", offset: "UTC-05:00" },
+      { country: "United States (Central)", zone: "America/Chicago", offset: "UTC-06:00" },
+      { country: "United States (Mountain)", zone: "America/Denver", offset: "UTC-07:00" },
+      { country: "United States (Pacific)", zone: "America/Los_Angeles", offset: "UTC-08:00" },
+      { country: "Canada (Toronto)", zone: "America/Toronto", offset: "UTC-05:00" },
+      { country: "Canada (Vancouver)", zone: "America/Vancouver", offset: "UTC-08:00" },
+      { country: "Brazil (São Paulo)", zone: "America/Sao_Paulo", offset: "UTC-03:00" },
+      { country: "Argentina", zone: "America/Argentina/Buenos_Aires", offset: "UTC-03:00" },
+      { country: "Mexico", zone: "America/Mexico_City", offset: "UTC-06:00" },
+      { country: "Singapore", zone: "Asia/Singapore", offset: "UTC+08:00" },
+      { country: "Malaysia", zone: "Asia/Kuala_Lumpur", offset: "UTC+08:00" },
+      { country: "Indonesia (Jakarta)", zone: "Asia/Jakarta", offset: "UTC+07:00" },
+      { country: "Thailand", zone: "Asia/Bangkok", offset: "UTC+07:00" },
+      { country: "Vietnam", zone: "Asia/Ho_Chi_Minh", offset: "UTC+07:00" },
+      { country: "Philippines", zone: "Asia/Manila", offset: "UTC+08:00" },
+      { country: "China", zone: "Asia/Shanghai", offset: "UTC+08:00" },
+      { country: "Hong Kong", zone: "Asia/Hong_Kong", offset: "UTC+08:00" },
+      { country: "Japan", zone: "Asia/Tokyo", offset: "UTC+09:00" },
+      { country: "South Korea", zone: "Asia/Seoul", offset: "UTC+09:00" },
+      { country: "Australia (Sydney)", zone: "Australia/Sydney", offset: "UTC+10:00" },
+      { country: "Australia (Perth)", zone: "Australia/Perth", offset: "UTC+08:00" },
+      { country: "New Zealand", zone: "Pacific/Auckland", offset: "UTC+12:00" },
+      { country: "South Africa", zone: "Africa/Johannesburg", offset: "UTC+02:00" },
+      { country: "Egypt", zone: "Africa/Cairo", offset: "UTC+02:00" },
+      { country: "Nigeria", zone: "Africa/Lagos", offset: "UTC+01:00" },
+      { country: "Kenya", zone: "Africa/Nairobi", offset: "UTC+03:00" }
+    ];
+
+    const TIME_SLOTS = [
+      { label: "10:00 AM", end: "11:00 AM" },
+      { label: "11:00 AM", end: "12:00 PM" },
+      { label: "12:00 PM", end: "1:00 PM" },
+      { label: "3:00 PM", end: "4:00 PM" },
+      { label: "4:00 PM", end: "5:00 PM" },
+      { label: "5:00 PM", end: "6:00 PM" },
+      { label: "6:00 PM", end: "7:00 PM" },
+      { label: "7:00 PM", end: "8:00 PM" },
+      { label: "8:00 PM", end: "9:00 PM" },
+      { label: "9:00 PM", end: "10:00 PM" },
+      { label: "10:00 PM", end: "11:00 PM" }
+    ];
+
+    /* =========================================
+       APPLICATION STATE
+    ========================================= */
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const state = {
+      viewYear: today.getFullYear(),
+      viewMonth: today.getMonth(),
+      selectedDate: null,
+      selectedTimezone: null,
+      selectedTime: null
+    };
+
+    /* =========================================
+       THEME TOGGLE (DARK / LIGHT)
+    ========================================= */
+    const rootEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const THEME_STORAGE_KEY = 'cirqlsync_theme';
+
+    function applyTheme(theme) {
+      const nextTheme = theme === 'light' ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', nextTheme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch (err) {
+        // Ignore storage restrictions in restricted preview frames
+      }
+    }
+
+    // Initialize theme: default to 'dark' unless user previously chose 'light'
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+    } catch (err) {
+      applyTheme('light');
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = rootEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+      });
+    }
+
+    /* =========================================
+       STEP 1: RENDER & HANDLE CALENDAR
+    ========================================= */
+    const calendarMonthLabel = document.getElementById("calendarMonthLabel");
+    const calendarDays = document.getElementById("calendarDays");
+    const prevMonthBtn = document.getElementById("prevMonthBtn");
+    const nextMonthBtn = document.getElementById("nextMonthBtn");
+
+    function renderCalendar() {
+      const firstDay = new Date(state.viewYear, state.viewMonth, 1);
+      const lastDay = new Date(state.viewYear, state.viewMonth + 1, 0);
+      const startWeekday = firstDay.getDay();
+      const totalDays = lastDay.getDate();
+
+      calendarMonthLabel.textContent = firstDay.toLocaleDateString("en-US", {
+        month: "long",
+        year: "numeric"
+      });
+
+      prevMonthBtn.disabled =
+        state.viewYear === today.getFullYear() &&
+        state.viewMonth === today.getMonth();
+
+      calendarDays.innerHTML = "";
+
+      for (let i = 0; i < startWeekday; i++) {
+        const emptyCell = document.createElement("div");
+        emptyCell.className = "day-cell empty";
+        calendarDays.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const cellDate = new Date(state.viewYear, state.viewMonth, day);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-cell";
+        btn.textContent = day;
+
+        if (cellDate.getTime() === today.getTime()) {
+          btn.classList.add("today");
+        }
+
+        if (cellDate < today) {
+          btn.disabled = true;
+        }
+
+        if (
+          state.selectedDate &&
+          cellDate.getTime() === state.selectedDate.getTime()
+        ) {
+          btn.classList.add("selected");
+        }
+
+        btn.addEventListener("click", () => {
+          state.selectedDate = cellDate;
+          renderCalendar();
+          updateSummary();
+
+          const stepTz = document.getElementById("stepTimezone");
+          stepTz.classList.remove("hidden-step");
+          stepTz.classList.add("visible-step");
+        });
+
+        calendarDays.appendChild(btn);
+      }
+    }
+
+    prevMonthBtn.addEventListener("click", () => {
+      if (state.viewMonth === 0) {
+        state.viewMonth = 11;
+        state.viewYear--;
+      } else {
+        state.viewMonth--;
+      }
+      renderCalendar();
+    });
+
+    nextMonthBtn.addEventListener("click", () => {
+      if (state.viewMonth === 11) {
+        state.viewMonth = 0;
+        state.viewYear++;
+      } else {
+        state.viewMonth++;
+      }
+      renderCalendar();
+    });
+
+    /* =========================================
+       STEP 2: SEARCHABLE TIMEZONE LIST
+    ========================================= */
+    const tzWrapper = document.getElementById("tzWrapper");
+    const tzTrigger = document.getElementById("tzTrigger");
+    const tzSelectedLabel = document.getElementById("tzSelectedLabel");
+    const tzDropdown = document.getElementById("tzDropdown");
+    const tzSearchInput = document.getElementById("tzSearchInput");
+    const tzList = document.getElementById("tzList");
+
+    function renderTimezoneList(filterText = "") {
+      const query = filterText.trim().toLowerCase();
+      const filtered = COUNTRY_TIMEZONES.filter(
+        (item) =>
+          item.country.toLowerCase().includes(query) ||
+          item.zone.toLowerCase().includes(query) ||
+          item.offset.toLowerCase().includes(query)
+      );
+
+      tzList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        tzList.innerHTML = `<li class="tz-empty">No matching country or time zone found.</li>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const li = document.createElement("li");
+        li.className = "tz-item";
+        if (
+          state.selectedTimezone &&
+          state.selectedTimezone.country === item.country
+        ) {
+          li.classList.add("selected");
+        }
+
+        li.innerHTML = `
+          <span>${item.country} (${item.zone})</span>
+          <span class="tz-offset">${item.offset}</span>
+        `;
+
+        li.addEventListener("click", () => {
+          state.selectedTimezone = item;
+          tzSelectedLabel.innerHTML = `<span>${item.country} (${item.zone}) &bull; <strong>${item.offset}</strong></span>`;
+          closeTimezoneDropdown();
+          updateSummary();
+
+          const stepTime = document.getElementById("stepTime");
+          stepTime.classList.remove("hidden-step");
+          stepTime.classList.add("visible-step");
+        });
+
+        tzList.appendChild(li);
+      });
+    }
+
+    function openTimezoneDropdown() {
+      tzDropdown.classList.add("active");
+      tzTrigger.classList.add("open");
+      tzSearchInput.value = "";
+      renderTimezoneList();
+      setTimeout(() => tzSearchInput.focus(), 50);
+    }
+
+    function closeTimezoneDropdown() {
+      tzDropdown.classList.remove("active");
+      tzTrigger.classList.remove("open");
+    }
+
+    tzTrigger.addEventListener("click", () => {
+      if (tzDropdown.classList.contains("active")) {
+        closeTimezoneDropdown();
+      } else {
+        openTimezoneDropdown();
+      }
+    });
+
+    tzSearchInput.addEventListener("input", (e) => {
+      renderTimezoneList(e.target.value);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!tzWrapper.contains(e.target)) {
+        closeTimezoneDropdown();
+      }
+    });
+
+    /* =========================================
+       STEP 3: RENDER TIME PILL BUTTONS
+    ========================================= */
+    const timePillsContainer = document.getElementById("timePillsContainer");
+
+    function renderTimePills() {
+      timePillsContainer.innerHTML = "";
+      TIME_SLOTS.forEach((slot) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "time-pill";
+        pill.textContent = slot.label;
+
+        if (state.selectedTime && state.selectedTime.label === slot.label) {
+          pill.classList.add("selected");
+        }
+
+        pill.addEventListener("click", () => {
+          state.selectedTime = slot;
+          renderTimePills();
+          updateSummary();
+
+          const stepForm = document.getElementById("stepForm");
+          stepForm.classList.remove("hidden-step");
+          stepForm.classList.add("visible-step");
+        });
+
+        timePillsContainer.appendChild(pill);
+      });
+    }
+
+    /* =========================================
+       RIGHT SIDE PANEL: UPDATE SCHEDULE SUMMARY
+    ========================================= */
+    const summaryDate = document.getElementById("summaryDate");
+    const summaryTimezone = document.getElementById("summaryTimezone");
+    const summaryTime = document.getElementById("summaryTime");
+
+    function updateSummary() {
+      if (state.selectedDate) {
+        const formatted = state.selectedDate.toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+        summaryDate.textContent = formatted;
+        summaryDate.classList.remove("pending");
+      }
+
+      if (state.selectedTimezone) {
+        summaryTimezone.textContent = `${state.selectedTimezone.country} (${state.selectedTimezone.offset})`;
+        summaryTimezone.classList.remove("pending");
+      }
+
+      if (state.selectedTime) {
+        summaryTime.textContent = `${state.selectedTime.label} – ${state.selectedTime.end} (1 Hour)`;
+        summaryTime.classList.remove("pending");
+      }
+    }
+
+    /* =========================================
+       STEP 4: FORM SUBMISSION & GOOGLE MEET GEN
+    ========================================= */
+    const consultationForm = document.getElementById("consultationForm");
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("emailAddress");
+    const nameGroup = document.getElementById("nameGroup");
+    const emailGroup = document.getElementById("emailGroup");
+
+    const confirmationModal = document.getElementById("confirmationModal");
+    const generatedMeetUrl = document.getElementById("generatedMeetUrl");
+    const modalEmailNotice = document.getElementById("modalEmailNotice");
+    const modalMetaDetails = document.getElementById("modalMetaDetails");
+    const copyMeetBtn = document.getElementById("copyMeetBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function generateGoogleMeetCode() {
+      const chars = "abcdefghijklmnopqrstuvwxyz";
+      const part = (len) =>
+        Array.from({ length: len }, () =>
+          chars[Math.floor(Math.random() * chars.length)]
+        ).join("");
+      return `https://meet.google.com/${part(3)}-${part(4)}-${part(3)}`;
+    }
+
+    consultationForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const nameVal = fullNameInput.value.trim();
+      const emailVal = emailInput.value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      let isValid = true;
+
+      if (!nameVal) {
+        nameGroup.classList.add("has-error");
+        isValid = false;
+      } else {
+        nameGroup.classList.remove("has-error");
+      }
+
+      if (!emailVal || !emailRegex.test(emailVal)) {
+        emailGroup.classList.add("has-error");
+        isValid = false;
+      } else {
+        emailGroup.classList.remove("has-error");
+      }
+
+      if (!isValid || !state.selectedDate || !state.selectedTimezone || !state.selectedTime) {
+        return;
+      }
+
+      const meetLink = generateGoogleMeetCode();
+      const dateStr = state.selectedDate.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+      });
+
+      generatedMeetUrl.textContent = meetLink;
+      modalEmailNotice.innerHTML = `A calendar invitation with the Google Meet link has been sent to <strong>${emailVal}</strong>.`;
+
+      modalMetaDetails.innerHTML = `
+        <div><strong>Attendee:</strong> ${nameVal}</div>
+        <div><strong>Date:</strong> ${dateStr}</div>
+        <div><strong>Time:</strong> ${state.selectedTime.label} – ${state.selectedTime.end} (1 Hr)</div>
+        <div><strong>Time Zone:</strong> ${state.selectedTimezone.country} (${state.selectedTimezone.offset})</div>
+        <div><strong>Platform:</strong> Google Meet</div>
+      `;
+
+      confirmationModal.classList.add("active");
+    });
+
+    copyMeetBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(generatedMeetUrl.textContent).then(() => {
+        copyMeetBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyMeetBtn.textContent = "Copy";
+        }, 2000);
+      });
+    });
+
+    /* =========================================
+       RESET ALL BOOKING STEPS ON DONE BUTTON
+    ========================================= */
+    function resetAllBookingState() {
+      // 1. Reset state values
+      state.viewYear = today.getFullYear();
+      state.viewMonth = today.getMonth();
+      state.selectedDate = null;
+      state.selectedTimezone = null;
+      state.selectedTime = null;
+
+      // 2. Reset form inputs & validation errors
+      consultationForm.reset();
+      nameGroup.classList.remove("has-error");
+      emailGroup.classList.remove("has-error");
+
+      // 3. Reset Timezone dropdown UI
+      tzSelectedLabel.innerHTML = `<span class="tz-placeholder">Search and choose your country time zone...</span>`;
+      tzSearchInput.value = "";
+      closeTimezoneDropdown();
+
+      // 4. Hide Steps 2, 3, and 4
+      ["stepTimezone", "stepTime", "stepForm"].forEach((stepId) => {
+        const el = document.getElementById(stepId);
+        el.classList.remove("visible-step");
+        el.classList.add("hidden-step");
+      });
+
+      // 5. Re-render calendar, timezone list, time pills & right summary panel
+      renderCalendar();
+      renderTimezoneList();
+      renderTimePills();
+      updateSummary();
+
+      // 6. Scroll smoothly to top
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    closeModalBtn.addEventListener("click", () => {
+      confirmationModal.classList.remove("active");
+      // resetAllBookingState();
+      window.location.href = "cirqlsync_corporate_website.html";
+    });
+
+    /* =========================================
+       BACK TO TOP BUTTON VISIBILITY & SMOOTH SCROLL
+    ========================================= */
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    const SCROLL_THRESHOLD = 240;
+
+    function toggleBackToTopVisibility() {
+      if (!backToTopBtn) return;
+      const currentScrollY = window.scrollY || document.documentElement.scrollTop || window.pageYOffset || 0;
+      backToTopBtn.classList.toggle('visible', currentScrollY > SCROLL_THRESHOLD);
+    }
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      window.addEventListener('scroll', toggleBackToTopVisibility, { passive: true });
+      window.addEventListener('resize', toggleBackToTopVisibility, { passive: true });
+      toggleBackToTopVisibility();
+    }
+
+    // Dynamic Footer Year
+    const currentYearEl = document.getElementById('currentYear');
+    if (currentYearEl) {
+      currentYearEl.textContent = new Date().getFullYear();
+    }
+
+    // Initialize UI
+    renderCalendar();
+    renderTimezoneList();
+    renderTimePills();
+  </script>
+</body>
+</html>
